@@ -14,11 +14,23 @@
       const orderNo = document.getElementById('order-number').value.trim();
       const email = document.getElementById('order-email').value.trim();
       const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const orderNoError = document.getElementById('order-number-error');
+      const emailError = document.getElementById('order-email-error');
 
-      if (!orderNo) { errorEl.textContent = 'Please enter your order number.'; return; }
-      if (!emailRe.test(email)) { errorEl.textContent = 'Please enter a valid email address.'; return; }
+      orderNoError.textContent = '';
+      emailError.textContent = '';
+      let hasError = false;
 
-      errorEl.textContent = '';
+      if (!orderNo) {
+        orderNoError.textContent = 'Please enter your order number.';
+        hasError = true;
+      }
+      if (!emailRe.test(email)) {
+        emailError.textContent = 'Please enter a valid email address.';
+        hasError = true;
+      }
+      if (hasError) return;
+
       resultTitle.textContent = `Order #${orderNo.toUpperCase()}`;
       empty.style.display = 'none';
       result.classList.add('show');

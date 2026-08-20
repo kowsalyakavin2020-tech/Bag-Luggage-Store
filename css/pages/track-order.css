@@ -11,14 +11,17 @@
   border-radius: var(--radius-lg); padding: var(--space-lg);
   box-shadow: var(--shadow-md); text-align: center;
 }
-.track-form-card i.icon-lg { font-size: 2.2rem; color: var(--color-gold); margin-bottom: var(--space-sm); }
-.track-form { display: flex; gap: 10px; margin-top: var(--space-md); flex-wrap: wrap; }
+.track-form { display: flex; gap: 10px; margin-top: var(--space-md); flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.track-form .field { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; }
+.track-form .field input { width: 100%; }
+.track-form .field-error-msg { color: var(--color-error); font-size: var(--fs-xs); text-align: left; padding-left: 4px; min-height: 1.1em; }
 .track-form input {
-  flex: 1; min-width: 200px; padding: 0.9rem 1.1rem;
+  padding: 0.9rem 1.1rem;
   border: 1.5px solid var(--color-border); border-radius: var(--radius-full);
   font-size: var(--fs-sm);
 }
 .track-form input:focus-visible { outline: none; }
+.track-form button[type="submit"] { flex-basis: 40%; margin-top: 8px; }
 .track-form-error { color: var(--color-error); font-size: var(--fs-xs); margin-top: 8px; min-height: 1.2em; }
 
 /* ---- Timeline (result) ---- */
