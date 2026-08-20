@@ -5,12 +5,14 @@
 .craft-section {
   background: var(--color-black);
   color: var(--color-sand);
+  overflow: visible;
 }
 
 .craft-layout {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: var(--space-2xl);
+  align-items: start;
 }
 
 .craft-sticky {

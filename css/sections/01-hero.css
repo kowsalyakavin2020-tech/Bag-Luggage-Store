@@ -4,7 +4,7 @@
    Triggered by .hero-ready (added by loader.js after page load).
    ========================================================================== */
 
-html, body { overflow-x: hidden; }
+body { overflow-x: hidden; }
 
 /* Full-bleed dark section — no cream page background visible on either side */
 .hero {

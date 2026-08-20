@@ -310,3 +310,17 @@
     z-index: 200;
   }
 }
+
+/* Role label under sidebar logo */
+.dash-sidebar-head { display: flex; flex-direction: column; }
+.dash-sidebar-role {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  padding: 30px 0.6rem var(--space-md);
+}
+
+/* Hide role text from top-right user box, keep only the username */
+.dash-user-info span { display: none; }
