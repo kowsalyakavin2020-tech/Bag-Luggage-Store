@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All Bags | Bag &amp; Luggage Store</title>
+<meta name="description" content="Browse our full range of leather bags, backpacks, luggage and travel accessories.">
+<link rel="icon" type="image/webp" href="../images/icon-gold.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/loader.css">
+<link rel="stylesheet" href="../css/header.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/sections/04-products.css">
+<link rel="stylesheet" href="../css/pages/shop.css">
+<link rel="stylesheet" href="../css/pages/shop-extra.css">
+</head>
+<body>
+
+<div id="site-loader" aria-hidden="true">
+  <div class="loader-inner">
+    <img src="../images/logo-gold.webp" alt="" class="loader-logo">
+    <div class="loader-ring">
+      <svg viewBox="0 0 60 60"><circle class="track" cx="30" cy="30" r="24"></circle><circle class="active" cx="30" cy="30" r="24"></circle></svg>
+    </div>
+    <p class="loader-text">Bag &amp; Luggage Store<span class="muted">Crafted for the journey</span></p>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="../index.html" class="brand"><img src="../images/logo-gold.webp" alt="Bag and Luggage Store"></a>
+    <nav class="main-nav" id="mainNav">
+            <ul>
+        <li class="nav-item"><a href="../index.html" class="nav-link" data-page="index.html">Home</a></li>
+        <li class="nav-item dropdown">
+          <a href="shop.html" class="nav-link dropdown-toggle active" data-page="shop.html">Shop <i class="fa-solid fa-chevron-down caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="shop.html">All Products</a>
+            <a href="shop.html?cat=backpacks">Backpacks</a>
+            <a href="shop.html?cat=luggage">Luggage &amp; Trolleys</a>
+            <a href="shop.html?cat=handbags">Handbags</a>
+            <a href="shop.html?cat=travel">Travel Duffles</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="about.html" class="nav-link" data-page="about.html">About</a></li>
+        <li class="nav-item"><a href="track-order.html" class="nav-link" data-page="track-order.html">Track Order</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link" data-page="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-cta"><a href="login.html" class="btn btn-primary">Login / Sign Up</a></div></nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-trigger" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      
+      
+      <a href="cart.html" class="icon-btn" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge">0</span></a>
+      <a href="login.html" class="btn btn-primary header-cta btn-sm">Sign Up</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="navbar-search" id="navbar-search">
+    <div class="navbar-search-inner">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" id="navbar-search-input" placeholder="Search for products..." autocomplete="off">
+      <button type="button" id="navbar-search-close" aria-label="Close search"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== S1: Page Banner ===== -->
+<section class="page-banner">
+  <div class="page-banner-bg"><img src="../images/luxury-handbag-display.webp" alt=""></div>
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / <span>Shop</span></div>
+    <h1>Shop All Bags</h1>
+  </div>
+</section>
+
+<!-- ===== S2: Category Chips ===== -->
+<section class="container">
+  <div class="chip-row" data-reveal>
+    <button class="chip active">All</button>
+    <button class="chip">Backpacks</button>
+    <button class="chip">Luggage</button>
+    <button class="chip">Handbags</button>
+    <button class="chip">Duffle Bags</button>
+    <button class="chip">Sling Bags</button>
+    <button class="chip">Laptop Bags</button>
+  </div>
+</section>
+
+<!-- ===== S3: Filters + Product Grid ===== -->
+<section class="section" style="padding-top: var(--space-md);">
+  <div class="container">
+    <button class="mobile-filter-toggle" id="filterToggle"><i class="fa-solid fa-sliders"></i> Filters</button>
+    <div class="filter-overlay" id="filterOverlay"></div>
+
+    <div class="shop-layout">
+      <aside class="filter-panel" id="filterPanel">
+        
+        <div class="filter-group">
+          <h4>Price Range</h4>
+          <input type="range" min="0" max="500" value="300" class="price-range" id="priceRange">
+          <div class="price-values"><span>$0</span><span id="priceMax">$300</span></div>
+        </div>
+        <div class="filter-group">
+          <h4>Color</h4>
+          <div class="color-dots">
+            <span class="color-dot active" style="background:#141414" title="Black"></span>
+            <span class="color-dot" style="background:#8B5E3C" title="Tan"></span>
+            <span class="color-dot" style="background:#CBA135" title="Gold"></span>
+            <span class="color-dot" style="background:#5A5650" title="Grey"></span>
+            <span class="color-dot" style="background:#3B2A20" title="Brown"></span>
+          </div>
+        </div>
+        <div class="filter-group">
+          <h4>Material</h4>
+          <label class="filter-check"><input type="checkbox" checked> Full-Grain Leather</label>
+          <label class="filter-check"><input type="checkbox"> Canvas</label>
+          <label class="filter-check"><input type="checkbox"> Nylon</label>
+        </div>
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-top: var(--space-xs);">Clear Filters</button>
+      </aside>
+
+      <div class="shop-results">
+        <div class="toolbar">
+          <span class="result-count">Showing 1–9 of 42 results</span>
+          <div class="toolbar-right">
+            <select class="sort-select" id="sortSelect">
+              <option>Sort: Featured</option>
+              <option>Price: Low to High</option>
+              <option>Price: High to Low</option>
+              <option>Newest First</option>
+              <option>Top Rated</option>
+            </select>
+            <div class="view-toggle">
+              <button class="active" id="gridViewBtn" aria-label="Grid view"><i class="fa-solid fa-grip"></i></button>
+              <button id="listViewBtn" aria-label="List view"><i class="fa-solid fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shopGrid" data-stagger="60">
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><span class="pc-tag">New</span><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/canvas-duffle-bag.webp" alt="Voyager Leather Duffle"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Duffle Bags</span><h3 class="pc-name">Voyager Leather Duffle</h3><div class="pc-price-row"><span class="pc-price">$249</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.9</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><span class="pc-tag">-20%</span><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/hiking-backpack.webp" alt="Summit Hiking Backpack"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Backpacks</span><h3 class="pc-name">Summit Hiking Backpack</h3><div class="pc-price-row"><span class="pc-price"><span class="was">$180</span>$144</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.8</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><button class="pc-wishlist active" aria-label="Wishlist"><i class="fa-solid fa-heart"></i></button><img src="../images/luxury-handbag-display.webp" alt="Aria Structured Handbag"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Handbags</span><h3 class="pc-name">Aria Structured Handbag</h3><div class="pc-price-row"><span class="pc-price">$310</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 5.0</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><span class="pc-tag">New</span><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/trolley-backpack.webp" alt="Transit Trolley Backpack"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Luggage</span><h3 class="pc-name">Transit Trolley Backpack</h3><div class="pc-price-row"><span class="pc-price">$265</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.7</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/vintage-sling-bag.webp" alt="Heritage Sling Bag"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Sling Bags</span><h3 class="pc-name">Heritage Sling Bag</h3><div class="pc-price-row"><span class="pc-price">$129</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.6</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><span class="pc-tag">New</span><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/college-backpack.webp" alt="Campus Everyday Backpack"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Backpacks</span><h3 class="pc-name">Campus Everyday Backpack</h3><div class="pc-price-row"><span class="pc-price">$98</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.8</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/unsplash-01.webp" alt="Executive Laptop Bag"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Laptop Bags</span><h3 class="pc-name">Executive Laptop Bag</h3><div class="pc-price-row"><span class="pc-price">$175</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.9</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><span class="pc-tag">-15%</span><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/laptop-bag-flatlay.webp" alt="Canvas Weekender Duffle"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Handbags</span><h3 class="pc-name">Canvas Weekender Duffle</h3><div class="pc-price-row"><span class="pc-price"><span class="was">$160</span>$136</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.5</span></div></div>
+          </article>
+          <article class="product-card" data-reveal>
+            <div class="pc-img-wrap"><button class="pc-wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></button><img src="../images/packing-suitcase.webp" alt="Journey Hardshell Suitcase"><button class="pc-quick-add"><i class="fa-solid fa-bag-shopping"></i> Quick Add</button></div>
+            <div class="pc-body"><span class="pc-cat">Luggage</span><h3 class="pc-name">Journey Hardshell Suitcase</h3><div class="pc-price-row"><span class="pc-price">$289</span><span class="pc-rating"><i class="fa-solid fa-star"></i> 4.9</span></div></div>
+          </article>
+        </div>
+
+        <div class="load-more-wrap">
+          <a href="404.html"><button class="btn btn-outline" id="loadMoreBtn">Load More </button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S4: Guarantee Band ===== -->
+<section class="section guarantee-band" style="padding-block: var(--space-lg);">
+  <div class="container">
+    <div class="guarantee-grid" data-stagger="80">
+      <div class="guarantee-item" data-reveal><i class="fa-solid fa-truck-fast"></i><div><h4>Free Shipping</h4><p>On orders over $150</p></div></div>
+      <div class="guarantee-item" data-reveal><i class="fa-solid fa-rotate-left"></i><div><h4>30-Day Returns</h4><p>No questions asked</p></div></div>
+      <div class="guarantee-item" data-reveal><i class="fa-solid fa-shield-halved"></i><div><h4>Lifetime Warranty</h4><p>On stitching &amp; hardware</p></div></div>
+      <div class="guarantee-item" data-reveal><i class="fa-solid fa-lock"></i><div><h4>Secure Checkout</h4><p>256-bit encryption</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S5: Size / Capacity Guide ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Size Guide</span>
+      <h2 class="section-title">Find Your Perfect Capacity</h2>
+    </div>
+    <div class="size-guide-wrap" data-reveal>
+      <table class="size-table">
+        <thead><tr><th>Size</th><th>Capacity</th><th>Dimensions (cm)</th><th>Best For</th></tr></thead>
+        <tbody>
+          <tr><td><span class="size-tag">S</span></td><td>18–22L</td><td>40 × 28 × 14</td><td>Daily commute</td></tr>
+          <tr><td><span class="size-tag">M</span></td><td>25–35L</td><td>48 × 32 × 18</td><td>Weekend trips</td></tr>
+          <tr><td><span class="size-tag">L</span></td><td>40–50L</td><td>56 × 36 × 22</td><td>Multi-day travel</td></tr>
+          <tr><td><span class="size-tag">XL</span></td><td>55–70L</td><td>68 × 44 × 26</td><td>Extended / hiking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S6: Compare Best Sellers ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">Compare</span>
+      <h2 class="section-title">Pick The Right One</h2>
+    </div>
+    <div class="compare-grid" data-stagger="100">
+      <div class="compare-card" data-reveal="scale">
+        <div class="compare-img"><img src="../images/college-backpack.webp" alt="Everyday Backpack"></div>
+        <div class="compare-body">
+          <h3>Everyday Backpack</h3>
+          <div class="compare-price">$98</div>
+          <ul class="compare-list">
+            <li><i class="fa-solid fa-check"></i> 22L Capacity</li>
+            <li><i class="fa-solid fa-check"></i> Padded laptop sleeve</li>
+            <li><i class="fa-solid fa-check"></i> Water-resistant canvas</li>
+          </ul>
+          <a href="./404.html" class="btn btn-outline btn-sm" style="width:100%">View Details</a>
+        </div>
+      </div>
+      <div class="compare-card featured" data-reveal="scale">
+        <div class="compare-img"><img src="../images/bag-product-01.webp" alt="Voyager Duffle"></div>
+        <div class="compare-body">
+          <h3>Voyager Duffle</h3>
+          <div class="compare-price">$249</div>
+          <ul class="compare-list">
+            <li><i class="fa-solid fa-check"></i> 45L Capacity</li>
+            <li><i class="fa-solid fa-check"></i> Full-grain leather</li>
+            <li><i class="fa-solid fa-check"></i> Lifetime warranty</li>
+          </ul>
+          <a href="./404.html" class="btn btn-primary btn-sm" style="width:100%">View Details</a>
+        </div>
+      </div>
+      <div class="compare-card" data-reveal="scale">
+        <div class="compare-img"><img src="../images/packing-suitcase.webp" alt="Hardshell Suitcase"></div>
+        <div class="compare-body">
+          <h3>Hardshell Suitcase</h3>
+          <div class="compare-price">$289</div>
+          <ul class="compare-list">
+            <li><i class="fa-solid fa-check"></i> 65L Capacity</li>
+            <li><i class="fa-solid fa-check"></i> 360° spinner wheels</li>
+            <li><i class="fa-solid fa-check"></i> TSA-approved lock</li>
+          </ul>
+          <a href="./404.html" class="btn btn-outline btn-sm" style="width:100%">View Details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S7: Craftsmanship Strip ===== -->
+<section class="section" style="background: var(--color-black); color: var(--color-sand); padding-block: var(--space-xl);">
+  <div class="container" style="display:flex; align-items:center; gap: var(--space-xl); flex-wrap:wrap;" data-reveal>
+    <img src="../images/leather-texture.webp" alt="Leather texture" style="width:180px; height:180px; border-radius: var(--radius-lg); object-fit:cover; flex-shrink:0;">
+    <div>
+      <span class="eyebrow">Quality Promise</span>
+      <h2 class="section-title" style="max-width: 20ch;">Every Stitch Is Checked By Hand</h2>
+      <p class="section-desc">No bag leaves our workshop without a full quality pass — stitching, hardware, and lining, inspected one at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S8: Reviews Summary ===== -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="eyebrow">Reviews</span>
+      <h2 class="section-title">What Customers Say</h2>
+    </div>
+    <div class="reviews-layout">
+      <div class="review-score" data-reveal="left">
+        <div class="big-num">4.8</div>
+        <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+        <div class="review-count">Based on 1,240 reviews</div>
+        <div class="review-bars">
+          <div class="review-bar-row">5★ <div class="review-bar-track"><div class="review-bar-fill" style="width:78%"></div></div> 78%</div>
+          <div class="review-bar-row">4★ <div class="review-bar-track"><div class="review-bar-fill" style="width:15%"></div></div> 15%</div>
+          <div class="review-bar-row">3★ <div class="review-bar-track"><div class="review-bar-fill" style="width:4%"></div></div> 4%</div>
+          <div class="review-bar-row">2★ <div class="review-bar-track"><div class="review-bar-fill" style="width:2%"></div></div> 2%</div>
+          <div class="review-bar-row">1★ <div class="review-bar-track"><div class="review-bar-fill" style="width:1%"></div></div> 1%</div>
+        </div>
+      </div>
+      <div data-reveal="right">
+        <div class="review-card">
+          <div class="review-top"><div class="reviewer"><img src="../images/unsplash-01.webp" alt=""><div><div class="reviewer-name">Aditi Rao</div><div class="review-date">2 weeks ago</div></div></div><div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div></div>
+          <p>Exceeded expectations — the leather feels incredible and the stitching is flawless. Worth the investment.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-top"><div class="reviewer"><img src="../images/unsplash-02.webp" alt=""><div><div class="reviewer-name">Karthik Iyer</div><div class="review-date">1 month ago</div></div></div><div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i></div></div>
+          <p>Great bag overall, just wish it came in more colors. Shipping was fast though.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S9: FAQ Accordion ===== -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head center" data-reveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 class="section-title">Shopping Questions</h2>
+    </div>
+    <div class="faq-list" data-reveal>
+      <div class="faq-item open">
+        <button class="faq-question">What's your return policy? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer"><p>We offer 30-day free returns on all unused items in original packaging.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">How long does shipping take? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer"><p>Domestic orders arrive in 3–5 business days. International orders take 7–14 days.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Is the leather genuine? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer"><p>Yes — we only use full-grain leather sourced from certified tanneries.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Do you offer personalization? <i class="fa-solid fa-plus"></i></button>
+        <div class="faq-answer"><p>Select bags can be embossed with initials at checkout for a small fee.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== S10: Related Searches + CTA ===== -->
+<section class="section">
+  <div class="container" data-reveal>
+    <div class="section-head center">
+      <span class="eyebrow">Popular Searches</span>
+      <h2 class="section-title">You Might Also Look For</h2>
+    </div>
+    <div class="tag-cloud" style="justify-content:center;">
+      <a href="./404.html">Leather Backpack</a>
+      <a href="./404.html">Carry-On Luggage</a>
+      <a href="./404.html">Laptop Sleeve</a>
+      <a href="./404.html">Travel Duffle</a>
+      <a href="./404.html">Crossbody Bag</a>
+      <a href="./404.html">Toiletry Kit</a>
+      <a href="./404.html">Gift Sets</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html"><img src="../images/logo-gold.webp" alt="Bag and Luggage Store"></a>
+        <p>Premium bags and travel luggage, crafted for people who move often and never compromise.</p>
+        <div class="footer-social">
+          <a href="404.html" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="404.html" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="404.html" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="404.html" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./shop.html">Shop</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./track-order.html">Track Order</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+          
+        </ul>
+        
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="404.html">Backpacks</a></li>
+          <li><a href="404.html">Luggage</a></li>
+          <li><a href="404.html">Handbags</a></li>
+          <li><a href="404.html">Duffle Bags</a></li>
+        </ul>
+        
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <div class="footer-newsletter">
+          <form id="footerNewsletterForm" novalidate>
+            <input type="email" id="footerEmail" placeholder="Your email" autocomplete="email" required>
+            <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <p class="field-error" id="footerEmailError"></p>
+        </div>
+         <div class="footer-contact-info">
+  <p><i class="fa-solid fa-location-dot"></i> MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+  <p><i class="fa-solid fa-envelope"></i> <a href="../pages/404.html">info@stackly.com</a></p>
+  <p><i class="fa-solid fa-phone"></i> <a href="../pages/404.html">+91 98765 43210</a></p>
+</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bag and Luggage Store. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="404.html">Privacy Policy</a>
+        <a href="404.html">Terms of Service</a>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/cart-store.js"></script>
+<script src="../js/loader.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/reveal.js"></script>
+<script src="../js/newsletter.js"></script>
+<script src="../js/shop.js"></script>
+</body>
+</html>

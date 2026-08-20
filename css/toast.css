@@ -1,0 +1,92 @@
+/* ==========================================================================
+   TOAST NOTIFICATIONS
+   ========================================================================== */
+
+.toast-host {
+  position: fixed;
+  top: calc(var(--header-height) + 16px);
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(360px, calc(100vw - 40px));
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--color-black);
+  color: var(--color-sand);
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  border-left: 3px solid var(--color-gold);
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+}
+
+.toast-show { opacity: 1; transform: translateX(0); }
+
+.toast i { color: var(--color-gold); font-size: 1.1rem; flex-shrink: 0; }
+.toast-error { border-left-color: var(--color-error); }
+.toast-error i { color: var(--color-error); }
+.toast-info { border-left-color: var(--color-sand); }
+
+@media (max-width: 480px) {
+  .toast-host { left: 20px; right: 20px; max-width: none; }
+}
+
+/* ==========================================================================
+   HEADER SEARCH PANEL (was missing — search button had no UI)
+   ========================================================================== */
+.site-search-panel {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  z-index: 9500;
+  background: var(--color-black);
+  border-bottom: 1px solid rgba(203,161,53,0.25);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  padding: var(--space-md) var(--container-pad);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px);
+  transition: opacity 0.3s var(--ease-out), visibility 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+.site-search-panel.open { opacity: 1; visibility: visible; transform: translateY(0); }
+.site-search-inner { max-width: min(640px, 90vw); margin-inline: auto; }
+
+
+
+#site-search-form {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 2px solid var(--color-gold);
+  padding-bottom: 14px;
+  transform: translateY(-16px);
+  transition: transform 0.4s var(--ease-out);
+}
+.site-search-panel.open #site-search-form { transform: translateY(0); }
+
+#site-search-form i.fa-magnifying-glass { color: var(--color-gold); font-size: 1.3rem; }
+#site-search-form input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--color-sand);
+  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+}
+#site-search-form input::placeholder { color: rgba(239,233,220,0.35); }
+#site-search-form input:focus { outline: none; }
+.site-search-close { color: var(--color-sand); font-size: 1.2rem; padding: 6px; }
+.site-search-close:hover { color: var(--color-gold); }
+
+.icon-btn.wishlist-header.active { color: var(--color-gold); background: rgba(203,161,53,0.14); }

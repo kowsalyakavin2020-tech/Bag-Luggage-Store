@@ -1,0 +1,42 @@
+/* ==========================================================================
+   SECTION 11 — SOCIAL / STYLED-BY-YOU (masonry grid with hover overlay)
+   ========================================================================== */
+
+.social-grid {
+  columns: 5 220px;
+  column-gap: var(--space-sm);
+}
+
+.social-item {
+  break-inside: avoid;
+  margin-bottom: var(--space-sm);
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+}
+.social-item:nth-child(3n+1) { aspect-ratio: 3/4; }
+.social-item:nth-child(3n+2) { aspect-ratio: 1/1; }
+.social-item:nth-child(3n) { aspect-ratio: 4/5; }
+
+.social-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
+.social-item:hover img { transform: scale(1.06); }
+
+.social-overlay {
+  position: absolute; inset: 0;
+  background: rgba(20,20,20,0.55);
+  display: flex; align-items: center; justify-content: center;
+  gap: var(--space-sm);
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+.social-item:hover .social-overlay { opacity: 1; }
+.social-overlay i { color: var(--color-sand); font-size: 1.3rem; }
+.social-overlay .s-handle {
+  position: absolute; bottom: 12px; left: 12px;
+  color: var(--color-sand); font-size: var(--fs-xs); font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .social-grid { columns: 2 160px; }
+}

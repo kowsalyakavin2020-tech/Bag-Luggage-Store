@@ -1,0 +1,73 @@
+/* ==========================================================================
+   SECTION 10 — PROMO BANNER (diagonal split, parallax image reveal)
+   ========================================================================== */
+
+.promo-section { padding-block: 0; }
+
+.promo-banner {
+  position: relative;
+  min-height: 480px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--color-black);
+}
+
+.promo-text {
+  color: var(--color-sand);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-xl);
+  position: relative;
+  z-index: 2;
+}
+.promo-text .promo-badge {
+  display: inline-block;
+  background: var(--color-gold);
+  color: var(--color-black);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  width: fit-content;
+  margin-bottom: var(--space-md);
+}
+.promo-text h2 { font-size: var(--fs-3xl); margin-bottom: var(--space-sm); }
+.promo-text p { color: rgba(239,233,220,0.7); margin-bottom: var(--space-lg); max-width: 40ch; }
+
+.promo-countdown { display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+.countdown-box { text-align: center; }
+.countdown-box .cd-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  background: rgba(239,233,220,0.08);
+  border: 1px solid rgba(239,233,220,0.15);
+  border-radius: var(--radius-sm);
+  width: 62px; height: 62px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 6px;
+}
+.countdown-box .cd-label { font-size: var(--fs-xs); color: rgba(239,233,220,0.5); text-transform: uppercase; }
+
+.promo-img {
+  position: relative;
+  overflow: hidden;
+}
+.promo-img img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  transform: scale(1.1);
+  transition: transform 1s var(--ease-out);
+}
+.promo-banner:hover .promo-img img { transform: scale(1.16); }
+
+@media (max-width: 900px) {
+  .promo-banner { grid-template-columns: 1fr; }
+  .promo-img { height: 260px; order: -1; }
+  .promo-img img { clip-path: none; }
+  .promo-countdown { flex-wrap: wrap; }
+}

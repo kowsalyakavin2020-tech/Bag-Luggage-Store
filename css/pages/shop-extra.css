@@ -1,0 +1,92 @@
+/* ==========================================================================
+   SHOP PAGE — EXTRA SECTIONS
+   ========================================================================== */
+
+/* --- Guarantee icon band --- */
+.guarantee-band { background: var(--color-sand-dark); }
+.guarantee-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+.guarantee-item { display: flex; align-items: center; gap: var(--space-sm); }
+.guarantee-item i { font-size: 1.8rem; color: var(--color-gold); flex-shrink: 0; }
+.guarantee-item h4 { font-size: var(--fs-sm); margin-bottom: 2px; }
+.guarantee-item p { font-size: var(--fs-xs); color: var(--color-text-muted); }
+
+/* --- Size / capacity guide table --- */
+.size-guide-wrap { overflow-x: auto; }
+.size-table { width: 100%; border-collapse: collapse; min-width: 560px; }
+.size-table th, .size-table td { padding: 1rem 1.2rem; text-align: left; border-bottom: 1px solid var(--color-border); font-size: var(--fs-sm); }
+.size-table th { font-weight: 800; text-transform: uppercase; font-size: var(--fs-xs); letter-spacing: 0.06em; color: var(--color-text-muted); }
+.size-table tr:hover td { background: var(--color-sand); }
+.size-table .size-tag { display: inline-block; padding: 3px 10px; border-radius: var(--radius-full); background: var(--color-gold); color: var(--color-black); font-weight: 700; font-size: var(--fs-xs); }
+
+/* --- Comparison cards --- */
+.compare-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.compare-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; transition: box-shadow var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out); }
+.compare-card:hover { box-shadow: var(--shadow-md); transform: translateY(-6px); }
+.compare-card.featured { border-color: var(--color-gold); position: relative; }
+.compare-card.featured::before { content: 'Most Popular'; position: absolute; top: 0; right: 0; background: var(--color-gold); color: var(--color-black); font-size: var(--fs-xs); font-weight: 800; padding: 6px 14px; border-radius: 0 0 0 var(--radius-md); }
+.compare-img { aspect-ratio: 16/10; overflow: hidden; }
+.compare-img img { width: 100%; height: 100%; object-fit: cover; }
+.compare-body { padding: var(--space-md); }
+.compare-body h3 { font-size: var(--fs-lg); margin-bottom: var(--space-2xs); }
+.compare-price { font-family: var(--font-display); color: var(--color-gold-dark); font-size: var(--fs-xl); margin-bottom: var(--space-sm); }
+.compare-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: var(--space-md); }
+.compare-list li { display: flex; align-items: center; gap: 8px; font-size: var(--fs-sm); }
+.compare-list i { color: var(--color-gold); font-size: 0.75rem; }
+
+/* --- FAQ accordion --- */
+.faq-list { max-width: 760px; margin-inline: auto; }
+.faq-item { border-bottom: 1px solid var(--color-border); }
+.faq-question {
+  width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-md) 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  text-align: left;
+}
+.faq-question i { transition: transform var(--dur-fast) var(--ease-out); color: var(--color-gold); }
+.faq-item.open .faq-question i { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height var(--dur-base) var(--ease-out); }
+.faq-answer p { padding-bottom: var(--space-md); color: var(--color-text-muted); max-width: 62ch; }
+.faq-item.open .faq-answer { max-height: 200px; }
+
+/* --- Reviews summary --- */
+.reviews-layout { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: var(--space-2xl); align-items: start; }
+.review-score { text-align: center; padding: var(--space-lg); background: var(--color-bg-alt); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
+.review-score .big-num { font-family: var(--font-display); font-size: 4rem; color: var(--color-gold-dark); line-height: 1; }
+.review-score .stars { color: var(--color-gold); margin-block: var(--space-2xs); }
+.review-score .review-count { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.review-bars { margin-top: var(--space-md); text-align: left; }
+.review-bar-row { display: flex; align-items: center; gap: 8px; font-size: var(--fs-xs); margin-bottom: 6px; }
+.review-bar-track { flex: 1; height: 6px; background: var(--color-sand); border-radius: var(--radius-full); overflow: hidden; }
+.review-bar-fill { height: 100%; background: var(--color-gold); border-radius: var(--radius-full); }
+
+.review-card { background: var(--color-bg-alt); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-md); margin-bottom: var(--space-sm); }
+.review-card .review-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.review-card .reviewer { display: flex; align-items: center; gap: 10px; }
+.review-card .reviewer img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.review-card .reviewer-name { font-size: var(--fs-sm); font-weight: 700; }
+.review-card .review-date { font-size: var(--fs-xs); color: var(--color-text-muted); }
+.review-card .review-stars { color: var(--color-gold); font-size: 0.8rem; }
+.review-card p { font-size: var(--fs-sm); color: var(--color-text-muted); }
+
+/* --- Related searches tag cloud --- */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag-cloud a {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-sm);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.tag-cloud a:hover { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-black); transform: translateY(-3px); }
+
+@media (max-width: 900px) {
+  .guarantee-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-grid { grid-template-columns: 1fr; }
+  .reviews-layout { grid-template-columns: 1fr; }
+}

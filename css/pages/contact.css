@@ -1,0 +1,235 @@
+/* ==========================================================================
+   CONTACT PAGE
+   ========================================================================== */
+
+/* --- S2: Contact info cards --- */
+.contact-info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.contact-info-card {
+  padding: var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  text-align: center;
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+.contact-info-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-md); }
+.contact-info-card .ci-icon {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--color-sand); color: var(--color-gold-dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-inline: auto; margin-bottom: var(--space-sm);
+  transition: background var(--dur-fast), color var(--dur-fast);
+}
+.contact-info-card:hover .ci-icon { background: var(--color-gold); color: var(--color-black); }
+.contact-info-card h3 { font-size: var(--fs-md); margin-bottom: 6px; }
+.contact-info-card p { color: var(--color-text-muted); font-size: var(--fs-sm); }
+.contact-info-card a { color: var(--color-gold-dark); font-weight: 700; }
+
+/* --- S3: Response guarantee strip ---
+   FIX: contact.html uses .marquee-section / .marquee-track / .marquee-item,
+   but none of these were ever styled here. Redesigned as a STATIC editorial
+   feature strip (no scrolling/motion) — four columns separated by thin
+   dividers, each with its own icon above the label. The HTML repeats the
+   same 4 items twice (it was built for a scrolling ticker); the duplicate
+   set is hidden here since this layout doesn't need it. ---- */
+.marquee-section {
+  padding-block: var(--space-lg);
+  border-block: 1px solid var(--color-border);
+}
+.marquee-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: var(--container-max, 1200px);
+  margin-inline: auto;
+  padding-inline: var(--space-md);
+}
+.marquee-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding-inline: var(--space-md);
+  border-right: 1px solid var(--color-border);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.marquee-item:last-of-type { border-right: none; }
+
+/* hide the second (duplicate) set of 4 items — this static layout only needs one row */
+.marquee-item:nth-child(n+5) { display: none; }
+
+/* hide the generic circle icon baked into the HTML; use a distinct icon per item instead */
+.marquee-item i.fa-circle { display: none; }
+.marquee-item::before {
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 1.3rem;
+  color: var(--color-gold-dark);
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: var(--color-sand);
+  display: flex; align-items: center; justify-content: center;
+}
+.marquee-item:nth-child(1)::before { content: '\f017'; }  /* clock — 2-Hour Email Response */
+.marquee-item:nth-child(2)::before { content: '\f086'; }  /* comments — 24/7 Live Chat */
+.marquee-item:nth-child(3)::before { content: '\f4fc'; }  /* user-headset — Real Humans, No Bots */
+.marquee-item:nth-child(4)::before { content: '\f1ea'; }  /* language/globe — Multilingual Support */
+
+@media (max-width: 900px) {
+  .marquee-track { grid-template-columns: repeat(2, 1fr); gap: var(--space-md) 0; }
+  .marquee-item { border-right: none; padding-block: var(--space-sm); }
+  .marquee-item:nth-child(odd) { border-right: 1px solid var(--color-border); }
+}
+@media (max-width: 560px) {
+  .marquee-track { grid-template-columns: 1fr; }
+  .marquee-item:nth-child(odd) { border-right: none; }
+  .marquee-item { border-bottom: 1px solid var(--color-border); padding-block: var(--space-sm); }
+  .marquee-item:last-of-type { border-bottom: none; }
+}
+
+/* --- S4: Form + Map split --- */
+.contact-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2xl); align-items: start; }
+
+.contact-form { display: flex; flex-direction: column; gap: var(--space-md); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-muted); }
+.field input, .field select, .field textarea {
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-alt);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--color-gold); }
+.field textarea { resize: vertical; min-height: 120px; }
+.field.has-error input, .field.has-error textarea, .field.has-error select { border-color: var(--color-error); }
+.field-error-msg { font-size: var(--fs-xs); color: var(--color-error); min-height: 1.1em; }
+
+.form-submit-msg { font-size: var(--fs-sm); padding: 0.85rem 1rem; border-radius: var(--radius-sm); display: none; }
+.form-submit-msg.show { display: block; }
+.form-submit-msg.success { background: rgba(74,124,89,0.12); color: var(--color-success); }
+.form-submit-msg.error { background: rgba(179,66,58,0.12); color: var(--color-error); }
+
+.map-embed { border-radius: var(--radius-lg); overflow: hidden; height: 100%; min-height: 460px; position: relative; background: var(--color-sand-dark); }
+.map-embed iframe { width: 100%; height: 100%; min-height: 460px; border: 0; filter: grayscale(0.3) contrast(1.05); }
+.map-pin-card {
+  position: absolute; bottom: var(--space-md); left: var(--space-md); right: var(--space-md);
+  background: var(--color-bg-alt); padding: var(--space-md); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md); display: flex; align-items: center; gap: var(--space-sm);
+}
+.map-pin-card i { font-size: 1.4rem; color: var(--color-gold-dark); }
+.map-pin-card h4 { font-size: var(--fs-sm); }
+.map-pin-card p { font-size: var(--fs-xs); color: var(--color-text-muted); }
+
+/* --- S5: Store locator list --- */
+.store-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-md); }
+.store-card { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+.store-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.store-card-body { padding: var(--space-md); }
+.store-card h4 { font-size: var(--fs-md); margin-bottom: 6px; }
+.store-card p { font-size: var(--fs-sm); color: var(--color-text-muted); margin-bottom: 4px; }
+.store-status { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); font-weight: 700; margin-top: 8px; }
+.store-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-success); }
+
+/* --- S7: Social contact grid --- */
+.social-contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-md); }
+.social-contact-card {
+  padding: var(--space-lg);
+  text-align: center;
+  border-radius: var(--radius-md);
+  background: var(--color-black);
+  color: var(--color-sand);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.social-contact-card:hover { transform: scale(1.04); }
+.social-contact-card i { font-size: 1.8rem; color: var(--color-gold); margin-bottom: var(--space-sm); }
+
+/* --- S8: Support hours table --- */
+.hours-table { max-width: 500px; margin-inline: auto; }
+.hours-row { display: flex; justify-content: space-between; padding: 0.9rem 0; border-bottom: 1px solid var(--color-border); font-size: var(--fs-sm); }
+.hours-row .day { font-weight: 700; }
+.hours-row.today { color: var(--color-gold-dark); font-weight: 800; }
+
+/* --- S6: FAQ accordion (was missing — used by contact.html but undefined) --- */
+.faq-list { max-width: 760px; margin-inline: auto; }
+.faq-item { border-bottom: 1px solid var(--color-border); }
+.faq-question {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 1.3rem 0.2rem; font-weight: 700; font-size: var(--fs-md); text-align: left;
+}
+.faq-question i { transition: transform var(--dur-fast) var(--ease-out); color: var(--color-gold-dark); }
+.faq-item.open .faq-question i { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height var(--dur-base) var(--ease-out); }
+.faq-answer p { padding-bottom: 1.3rem; color: var(--color-text-muted); font-size: var(--fs-sm); max-width: 62ch; }
+.faq-item.open .faq-answer { max-height: 200px; }
+
+/* --- S10: Newsletter CTA (compact) ---
+   FIX: content was left-aligned while the two decorative rings sat centered
+   behind it, so the circles cut awkwardly across the text instead of
+   framing it. Centered the content block and gave the two rings distinct,
+   concentric sizes so they read as a deliberate radial backdrop. ---- */
+.news-section { position: relative; overflow: hidden; }
+.news-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.news-inner .eyebrow { justify-content: center; }
+.news-inner h2 { font-size: var(--fs-2xl); max-width: 18ch; }
+.news-inner p { color: var(--color-text-muted); max-width: 46ch; }
+.news-inner .btn { margin-top: var(--space-xs); }
+
+.news-ring {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 480px; height: 480px;
+  border: 1px solid rgba(203,161,53,0.25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: none;
+  z-index: 0;
+  animation: newsRingPulse 6s ease-in-out infinite;
+}
+.news-ring.r2 {
+  width: 320px; height: 320px;
+  border-color: rgba(203,161,53,0.4);
+  animation: newsRingPulse 6s ease-in-out infinite 1.5s;
+}
+
+@keyframes newsRingPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  50%      { transform: translate(-50%, -50%) scale(1.08); opacity: 0.5; }
+}
+
+@media (max-width: 900px) {
+  .contact-info-grid, .store-list { grid-template-columns: 1fr; }
+  .contact-split { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .social-contact-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .social-contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-sm);
+    padding-inline: 0;
+  }
+  .social-contact-card {
+    padding: var(--space-md) var(--space-sm);
+    min-width: 0;
+  }
+  .social-contact-card i { font-size: 1.4rem; }
+  .social-contact-card span,
+  .social-contact-card p {
+    font-size: var(--fs-xs);
+    word-break: break-word;
+  }
+}

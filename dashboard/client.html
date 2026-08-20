@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Dashboard — Bag &amp; Luggage Store</title>
+<link rel="icon" type="image/webp" href="../images/icon-gold.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/toast.css">
+<link rel="stylesheet" href="../css/pages/dashboard.css">
+<script src="../js/dashboard-guard.js"></script>
+</head>
+<body class="dash-body" data-require-role="client">
+
+<div class="dash-overlay"></div>
+
+<div class="dash-shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="dash-sidebar">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <a href="../index.html" class="dash-logo" style="padding-bottom:0;">
+        <img src="../images/logo-gold.webp" alt="Bag & Luggage Store">
+      </a>
+      <button class="dash-sidebar-close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <nav class="dash-nav">
+      <p class="dash-nav-label">Overview</p>
+      <a href="#dashboard" class="dash-link active" data-page="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      <a href="#orders" class="dash-link" data-page="orders"><i class="fa-solid fa-box"></i> My Orders</a>
+      <a href="#wishlist" class="dash-link" data-page="wishlist"><i class="fa-regular fa-heart"></i> Wishlist</a>
+
+      <p class="dash-nav-label">Account</p>
+      <a href="#addresses" class="dash-link" data-page="addresses"><i class="fa-solid fa-location-dot"></i> Addresses</a>
+      <a href="#payment" class="dash-link" data-page="payment"><i class="fa-regular fa-credit-card"></i> Payment Methods</a>
+      <a href="#profile" class="dash-link" data-page="profile"><i class="fa-regular fa-user"></i> Profile Settings</a>
+
+      
+    </nav>
+
+    <div class="dash-sidebar-footer">
+      <button class="dash-logout" onclick="logoutBagStore()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <div class="dash-main">
+    <header class="dash-topbar">
+      <button class="dash-menu-toggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="dash-search">
+        <form class="dash-search" onsubmit="event.preventDefault(); if(this.querySelector('input').value.trim() !== '') window.location.href = '../pages/404.html';">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="text" placeholder="Search your orders...">
+</form>
+      </div>
+      <div class="dash-topbar-actions">
+        <button class="icon-btn-dark" aria-label="Notifications" style="position:relative;color:var(--color-text);">
+          <a href="../pages/404.html"><i class="fa-regular fa-bell"></i></a>
+        </button>
+        <div class="dash-user">
+          <div class="dash-user-avatar" data-user-initial>C</div>
+          <div class="dash-user-info">
+            <strong data-user-name>Client</strong>
+            <span>Client account</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-content">
+
+      <!-- ============ PAGE: DASHBOARD ============ -->
+      <section class="dash-page active" id="page-dashboard">
+        <div class="dash-page-head" data-reveal="fade">
+          <div>
+            <h1>Welcome back, <span data-user-name>there</span> 👋</h1>
+            <p>Here's what's happening with your account today.</p>
+          </div>
+          <a href="../pages/404.html" class="btn btn-primary btn-sm">Continue Shopping</a>
+        </div>
+
+        <div class="stat-grid" data-stagger="90">
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            <div class="stat-value" data-count="12">0</div>
+            <div class="stat-label">Total Orders</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 2 this month</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="stat-value" data-count="2">0</div>
+            <div class="stat-label">In Transit</div>
+            <span class="stat-trend up"><i class="fa-solid fa-circle-notch"></i> Arriving soon</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-regular fa-heart"></i></div>
+            <div class="stat-value" data-count="7">0</div>
+            <div class="stat-label">Wishlist Items</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 1 new</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="stat-value" data-count="1840" data-prefix="$">0</div>
+            <div class="stat-label">Total Spent</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> Lifetime</span>
+          </div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="dash-panel" data-reveal="fade">
+            <div class="dash-panel-head">
+              <h3>Recent Orders</h3>
+              <a href="../pages/404.html" class="dash-link-inline">View all</a>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="dash-table">
+                <thead>
+                  <tr><th>Order</th><th>Item</th><th>Date</th><th>Status</th><th>Total</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>#BL-10234</td><td>Vintage Sling Bag</td><td>Aug 12, 2026</td><td><span class="pill pill-shipped">Shipped</span></td><td>$186.00</td></tr>
+                  <tr><td>#BL-10221</td><td>Trolley Backpack</td><td>Aug 04, 2026</td><td><span class="pill pill-success">Delivered</span></td><td>$242.00</td></tr>
+                  <tr><td>#BL-10198</td><td>Canvas Duffle Bag</td><td>Jul 29, 2026</td><td><span class="pill pill-success">Delivered</span></td><td>$164.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-panel" data-reveal="fade" data-delay="100">
+            <div class="dash-panel-head">
+              <h3>Saved for Later</h3>
+              <a href="../pages/404.html" class="dash-link-inline">View all</a>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:flex;gap:12px;align-items:center;">
+                <img src="../images/laptop-bag-flatlay.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+                <div style="flex:1;">
+                  <strong style="font-size:var(--fs-sm);display:block;">Laptop Commuter Bag</strong>
+                  <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$164.00</span>
+                </div>
+                <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;">
+                <img src="../images/college-backpack.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+                <div style="flex:1;">
+                  <strong style="font-size:var(--fs-sm);display:block;">College Backpack</strong>
+                  <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$98.00</span>
+                </div>
+                <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: ORDERS (4 sections) ============ -->
+      <section class="dash-page" id="page-orders">
+        <div class="dash-page-head" data-reveal="fade">
+          <div>
+            <h1>My Orders</h1>
+            <p>Track and review everything you've bought.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid" data-stagger="90">
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+            <div class="stat-value" data-count="12">0</div>
+            <div class="stat-label">Total Orders</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 2 this month</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="stat-value" data-count="1">0</div>
+            <div class="stat-label">Processing</div>
+            <span class="stat-trend up"><i class="fa-solid fa-hourglass-half"></i> Being packed</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-truck-fast"></i></div>
+            <div class="stat-value" data-count="2">0</div>
+            <div class="stat-label">In Transit</div>
+            <span class="stat-trend up"><i class="fa-solid fa-circle-notch"></i> Arriving soon</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <div class="stat-value" data-count="9">0</div>
+            <div class="stat-label">Delivered</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> All time</span>
+          </div>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Processing</h3></div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead><tr><th>Order</th><th>Item</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>#BL-10256</td><td>Hiking Backpack</td><td>Aug 17, 2026</td><td><span class="pill pill-pending">Processing</span></td><td>$298.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head">
+            <h3>In Transit</h3>
+            <a href="../pages/404.html">Track a package</a>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead><tr><th>Order</th><th>Item</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>#BL-10234</td><td>Vintage Sling Bag</td><td>Aug 12, 2026</td><td><span class="pill pill-shipped">Shipped</span></td><td>$186.00</td></tr>
+                <tr><td>#BL-10221</td><td>Trolley Backpack</td><td>Aug 04, 2026</td><td><span class="pill pill-shipped">Shipped</span></td><td>$242.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head">
+            <h3>Delivered</h3>
+            <a href="../pages/404.html">Reorder favorites</a>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead><tr><th>Order</th><th>Item</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+              <tbody>
+                <tr><td>#BL-10198</td><td>Canvas Duffle Bag</td><td>Jul 29, 2026</td><td><span class="pill pill-success">Delivered</span></td><td>$164.00</td></tr>
+                <tr><td>#BL-10172</td><td>Hiking Backpack</td><td>Jul 18, 2026</td><td><span class="pill pill-success">Delivered</span></td><td>$298.00</td></tr>
+                <tr><td>#BL-10140</td><td>Laptop Commuter Bag</td><td>Jun 30, 2026</td><td><span class="pill pill-success">Delivered</span></td><td>$164.00</td></tr>
+                <tr><td>#BL-10098</td><td>College Backpack</td><td>Jun 02, 2026</td><td><span class="pill pill-success">Delivered</span></td><td>$98.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: WISHLIST (4 sections) ============ -->
+      <section class="dash-page" id="page-wishlist">
+        <div class="dash-page-head" data-reveal="fade">
+          <div>
+            <h1>Wishlist</h1>
+            <p>Items you've saved for later.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid" data-stagger="90">
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-regular fa-heart"></i></div>
+            <div class="stat-value" data-count="7">0</div>
+            <div class="stat-label">Saved Items</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> 1 new</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-tag"></i></div>
+            <div class="stat-value" data-count="2">0</div>
+            <div class="stat-label">On Sale Now</div>
+            <span class="stat-trend up"><i class="fa-solid fa-percent"></i> Price drop</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-sack-dollar"></i></div>
+            <div class="stat-value" data-count="642" data-prefix="$">0</div>
+            <div class="stat-label">Wishlist Value</div>
+            <span class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> Total</span>
+          </div>
+          <div class="stat-card" data-reveal="fade">
+            <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="stat-value" data-count="1">0</div>
+            <div class="stat-label">Low Stock</div>
+            <span class="stat-trend down"><i class="fa-solid fa-arrow-down"></i> Grab it soon</span>
+          </div>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Bags</h3></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img src="../images/laptop-bag-flatlay.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+              <div style="flex:1;">
+                <strong style="font-size:var(--fs-sm);display:block;">Laptop Commuter Bag</strong>
+                <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$164.00</span>
+              </div>
+              <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img src="../images/college-backpack.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+              <div style="flex:1;">
+                <strong style="font-size:var(--fs-sm);display:block;">College Backpack</strong>
+                <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$98.00</span>
+              </div>
+              <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Luggage</h3></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img src="../images/packing-suitcase.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+              <div style="flex:1;">
+                <strong style="font-size:var(--fs-sm);display:block;">Packing Suitcase 24"</strong>
+                <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$312.00</span>
+              </div>
+              <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img src="../images/packing-suitcase.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+              <div style="flex:1;">
+                <strong style="font-size:var(--fs-sm);display:block;">Rolling Carry-On</strong>
+                <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$268.00</span>
+              </div>
+              <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>On Sale</h3></div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img src="../images/college-backpack.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+              <div style="flex:1;">
+                <strong style="font-size:var(--fs-sm);display:block;">Weekender Duffle</strong>
+                <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$210.00 <span style="text-decoration:line-through;">$260.00</span></span>
+              </div>
+              <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center;">
+              <img src="../images/laptop-bag-flatlay.webp" alt="" style="width:56px;height:56px;object-fit:cover;border-radius:10px;">
+              <div style="flex:1;">
+                <strong style="font-size:var(--fs-sm);display:block;">Mini Crossbody</strong>
+                <span style="font-size:var(--fs-xs);color:var(--color-text-muted);">$62.00 <span style="text-decoration:line-through;">$78.00</span></span>
+              </div>
+              <a href="../pages/404.html"><button class="row-action"><i class="fa-solid fa-bag-shopping"></i></button></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: ADDRESSES (4 sections) ============ -->
+      <section class="dash-page" id="page-addresses">
+        <div class="dash-page-head" data-reveal="fade">
+          <div>
+            <h1>Addresses</h1>
+            <p>Manage your saved shipping addresses.</p>
+          </div>
+          <a href="../pages/404.html"><button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Address</button></a>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Default Address</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">42 Marina Lane, Chennai, Tamil Nadu 600001, India</p>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Home</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">14 Lakeview Street, Chennai, Tamil Nadu 600028, India</p>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Work</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">Tower B, Elcot SEZ, Sholinganallur, Chennai 600119, India</p>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Gift Recipient — Sowmiya</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">7 Anna Nagar 2nd Avenue, Madurai, Tamil Nadu 625020, India</p>
+        </div>
+      </section>
+
+      <!-- ============ PAGE: PAYMENT (4 sections) ============ -->
+      <section class="dash-page" id="page-payment">
+        <div class="dash-page-head" data-reveal="fade">
+          <div>
+            <h1>Payment Methods</h1>
+            <p>Cards saved to your account.</p>
+          </div>
+          <a href="../pages/404.html"><button class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Card</button></a>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Visa •••• 4821 (Default)</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">Expires 09/28</p>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Mastercard •••• 2290</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">Expires 03/27</p>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Billing Address</h3></div>
+          <p style="font-size:var(--fs-sm);color:var(--color-text-muted);">42 Marina Lane, Chennai, Tamil Nadu 600001, India</p>
+        </div>
+
+        <div class="dash-panel" data-reveal="fade">
+          <div class="dash-panel-head"><h3>Recent Transactions</h3></div>
+          <div style="overflow-x:auto;">
+            <table class="dash-table">
+              <thead><tr><th>Date</th><th>Order</th><th>Card</th><th>Amount</th></tr></thead>
+              <tbody>
+                <tr><td>Aug 12, 2026</td><td>#BL-10234</td><td>Visa •••• 4821</td><td>$186.00</td></tr>
+                <tr><td>Aug 04, 2026</td><td>#BL-10221</td><td>Visa •••• 4821</td><td>$242.00</td></tr>
+                <tr><td>Jul 29, 2026</td><td>#BL-10198</td><td>Mastercard •••• 2290</td><td>$164.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      
+        
+        <!-- ============ PAGE: PROFILE (4 sections) ============ -->
+<section class="dash-page" id="page-profile">
+  <div class="dash-page-head" data-reveal="fade">
+    <div>
+      <h1>Profile Settings</h1>
+      <p>Update your personal details.</p>
+    </div>
+  </div>
+
+  <div class="dash-panel" data-reveal="fade">
+    <div class="dash-panel-head"><h3>Personal Information</h3></div>
+    <form class="form-grid" onsubmit="return checkFormAndProceed(this);">
+      <label>Full Name <input type="text" data-user-name-input placeholder="Your name"></label>
+      <label>Email <input type="email" data-user-email placeholder="you@example.com" readonly></label>
+      <label>Phone Number <input type="tel" placeholder="+1 (___) ___-____"></label>
+      <label>Country <select><option>United States</option><option>United Kingdom</option><option>India</option><option>Canada</option></select></label>
+      <div class="full" style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" type="submit">Save Changes</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="dash-panel" data-reveal="fade">
+    <div class="dash-panel-head"><h3>Shipping Address</h3></div>
+    <form class="form-grid" onsubmit="return checkFormAndProceed(this);">
+      <label class="full">Street Address <input type="text" placeholder="Street, city, postal code"></label>
+      <label>City <input type="text" placeholder="City"></label>
+      <label>State / Province <input type="text" placeholder="State"></label>
+      <div class="full" style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" type="submit">Save Address</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="dash-panel" data-reveal="fade">
+    <div class="dash-panel-head"><h3>Password &amp; Security</h3></div>
+    <form class="form-grid" onsubmit="return checkFormAndProceed(this);">
+      <label>Current Password <input type="password" placeholder="••••••••"></label>
+      <label>New Password <input type="password" placeholder="••••••••"></label>
+      <div class="full" style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" type="submit">Update Password</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="dash-panel" data-reveal="fade">
+    <div class="dash-panel-head"><h3>Communication Preferences</h3></div>
+    <form class="form-grid" onsubmit="return checkFormAndProceed(this);">
+      <label>Order Updates <select><option>Email</option><option>SMS</option><option>Both</option></select></label>
+      <label>Promotions &amp; Offers <select><option>Enabled</option><option>Disabled</option></select></label>
+      <div class="full" style="display:flex;justify-content:flex-end;">
+        <button class="btn btn-primary btn-sm" type="submit">Save Preferences</button>
+      </div>
+    </form>
+  </div>
+</section>
+    </main>
+  </div>
+</div>
+
+<script src="../js/utils.js"></script>
+<script src="../js/reveal.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

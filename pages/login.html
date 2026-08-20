@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login &amp; Sign Up — Bag &amp; Luggage Store</title>
+<meta name="description" content="Login or create your Bag & Luggage Store account.">
+<link rel="icon" type="image/webp" href="../images/icon-gold.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/toast.css">
+<link rel="stylesheet" href="../css/pages/auth.css">
+</head>
+<body class="auth-body">
+
+<a href="../index.html" class="auth-back-home">
+  <i class="fa-solid fa-arrow-left"></i> Back to Home
+</a>
+
+
+<main class="auth-shell">
+
+  <!-- Visual side -->
+  <div class="auth-visual" data-reveal="fade">
+    <img src="../images/luxury-handbag-display.webp" alt="">
+    <div class="auth-visual-overlay"></div>
+    <div class="auth-visual-copy">
+      <i class="fa-solid fa-quote-left"></i>
+      <p>Every journey deserves a bag that keeps up. Crafted details, built for a lifetime of travel.</p>
+      <span>— The Bag &amp; Luggage Store Atelier</span>
+    </div>
+  </div>
+
+    <!-- Form side -->
+  <div class="auth-form-side">
+    <a href="../index.html" class="auth-logo-corner">
+      <img src="../images/logo-gold.webp" alt="Bag & Luggage Store">
+    </a>
+    <div class="auth-card" data-reveal="fade" data-delay="150">
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" data-tab="login" role="tab" aria-selected="true">Login</button>
+        <button class="auth-tab" data-tab="signup" role="tab" aria-selected="false">Sign Up</button>
+      </div>
+
+      <!-- ===== LOGIN FORM ===== -->
+      <form id="login-form" class="auth-form active" novalidate>
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Login to manage your orders and wishlist.</p>
+
+        <label class="field">
+          <span>Login as</span>
+          <div class="select-wrap">
+            <select id="login-role" required>
+              <option value="" disabled selected>Select role</option>
+              <option value="client">Client</option>
+              <option value="admin">Admin</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <span class="field-error" id="login-role-error"></span>
+        </label>
+
+        <label class="field">
+          <span>Email address</span>
+          <input type="email" id="login-email" placeholder="you@example.com" required autocomplete="email">
+          <span class="field-error" id="login-email-error"></span>
+        </label>
+
+        <label class="field">
+  <span>Password</span>
+  <div class="password-wrap">
+    <input type="password" id="login-password" placeholder="Enter your password" required autocomplete="current-password" minlength="8">
+    <button type="button" class="toggle-pass" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+  </div>
+  <small class="field-hint">Min 8 characters, with uppercase, lowercase, number &amp; special character.</small>
+  <span class="field-error" id="login-password-error"></span>
+</label>
+
+        <div class="auth-row">
+          <label class="checkbox">
+            <input type="checkbox" id="remember-me">
+            <span>Remember me</span>
+          </label>
+          <a href="../pages/404.html" class="auth-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">
+          <span>Login</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="auth-demo-hint"><i class="fa-solid fa-circle-info"></i> Demo: use a strong password (e.g. Stackly@123) with any valid email for either role.</p>
+
+        <p class="auth-switch">Don't have an account? <button type="button" class="link-btn" data-switch="signup">Sign up</button></p>
+      </form>
+
+      <!-- ===== SIGNUP FORM ===== -->
+      <form id="signup-form" class="auth-form" novalidate>
+        <h1>Create your account</h1>
+        <p class="auth-sub">Join to track orders, save favorites and check out faster.</p>
+
+        <label class="field">
+          <span>Full name</span>
+          <input type="text" id="signup-name" placeholder="Your full name" required minlength="2">
+          <span class="field-error" id="signup-name-error"></span>
+        </label>
+
+        <label class="field">
+          <span>Account type</span>
+          <div class="select-wrap">
+            <select id="signup-role" required>
+              <option value="" disabled selected>Select role</option>
+              <option value="client">Client</option>
+              <option value="admin">Admin</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <span class="field-error" id="signup-role-error"></span>
+        </label>
+
+        <label class="field">
+          <span>Email address</span>
+          <input type="email" id="signup-email" placeholder="you@example.com" required autocomplete="email">
+          <span class="field-error" id="signup-email-error"></span>
+        </label>
+
+        <label class="field">
+  <span>Password</span>
+  <div class="password-wrap">
+    <input type="password" id="signup-password" placeholder="Enter password" required autocomplete="new-password" minlength="8">
+    <button type="button" class="toggle-pass" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+  </div>
+  <small class="field-hint">Min 8 characters, with uppercase, lowercase, number &amp; special character.</small>
+  <span class="field-error" id="signup-password-error"></span>
+</label>
+        <label class="field">
+          <span>Confirm password</span>
+          <input type="password" id="signup-confirm" placeholder="Re-enter password" required autocomplete="new-password">
+          <span class="field-error" id="signup-confirm-error"></span>
+        </label>
+
+        <label class="checkbox">
+          <input type="checkbox" id="signup-terms" required>
+          <span>I agree to the Terms of Service and Privacy Policy</span>
+        </label>
+        <span class="field-error" id="signup-terms-error"></span>
+
+        <button type="submit" class="btn btn-primary auth-submit">
+          <span>Create Account</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <p class="auth-switch">Already have an account? <button type="button" class="link-btn" data-switch="login">Login</button></p>
+      </form>
+
+    </div>
+  </div>
+</main>
+
+<script src="../js/utils.js"></script>
+<script src="../js/reveal.js"></script>
+<script src="../js/auth.js"></script>
+</body>
+</html>

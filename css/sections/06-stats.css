@@ -1,0 +1,51 @@
+/* ==========================================================================
+   SECTION 6 — STATS BAND (animated counters, diagonal accent)
+   ========================================================================== */
+
+.stats-section {
+  background: var(--color-gold);
+  color: var(--color-black);
+  position: relative;
+  padding-block: var(--space-xl);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-lg);
+  position: relative;
+  z-index: 1;
+}
+
+.stat-block { text-align: center; position: relative; }
+.stat-block:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--space-lg) / -2);
+  top: 10%;
+  height: 80%;
+  width: 1px;
+  background: rgba(20,20,20,0.18);
+}
+
+.stat-block .num {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-block .label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 800px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: var(--space-lg); }
+  .stat-block:nth-child(2)::after { display: none; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stat-block::after { display: none; }
+}

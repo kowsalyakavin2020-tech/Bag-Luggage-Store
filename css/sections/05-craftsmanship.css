@@ -1,0 +1,45 @@
+/* ==========================================================================
+   SECTION 5 — CRAFTSMANSHIP STORY (sticky image, scrolling text steps)
+   ========================================================================== */
+
+.craft-section {
+  background: var(--color-black);
+  color: var(--color-sand);
+}
+
+.craft-layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: var(--space-2xl);
+}
+
+.craft-sticky {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+  height: fit-content;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+.craft-sticky img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.5s var(--ease-out); }
+
+.craft-steps { display: flex; flex-direction: column; gap: var(--space-2xl); }
+
+.craft-step {
+  padding-top: var(--space-lg);
+  border-top: 1px solid rgba(239,233,220,0.12);
+}
+.craft-step .step-num {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  color: var(--color-gold);
+  margin-bottom: var(--space-2xs);
+  display: block;
+}
+.craft-step h3 { font-size: var(--fs-2xl); margin-bottom: var(--space-sm); }
+.craft-step p { color: rgba(239,233,220,0.65); max-width: 48ch; font-size: var(--fs-md); }
+
+@media (max-width: 900px) {
+  .craft-layout { grid-template-columns: 1fr; }
+  .craft-sticky { position: relative; top: 0; aspect-ratio: 16/10; }
+}

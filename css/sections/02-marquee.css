@@ -1,0 +1,40 @@
+/* ==========================================================================
+   SECTION 2 — INFINITE MARQUEE (trust strip / craftsmanship keywords)
+   ========================================================================== */
+
+.marquee-section {
+  background: var(--color-sand-dark);
+  padding-block: var(--space-md);
+  border-block: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-section:hover .marquee-track { animation-play-state: paused; }
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding-inline: var(--space-lg);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.marquee-item i { color: var(--color-gold); font-size: 0.8rem; }
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; overflow-x: auto; }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page Not Found — Bag &amp; Luggage Store</title>
+<link rel="icon" type="image/webp" href="../images/icon-gold.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/header.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/toast.css">
+<link rel="stylesheet" href="../css/pages/error.css">
+</head>
+<body>
+
+
+
+<main>
+<div class="error-shell">
+  <div class="error-content">
+    <div class="error-code" data-reveal="scale">4<span class="error-bag"><i class="fa-solid fa-bag-shopping"></i></span>4</div>
+    <h1 data-reveal="fade" data-delay="150">This path got lost in transit</h1>
+    <p data-reveal="fade" data-delay="250">The page you're looking for has been misplaced, moved, or never existed. Let's get you back on route.</p>
+    <div class="error-actions" data-reveal="fade" data-delay="350">
+      <a href="../index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Back to Home</a>
+      <button class="btn btn-primary" onclick="goBackSafely()">Go Back</button>
+    </div>
+    
+  </div>
+</div>
+</main>
+
+
+
+<script src="../js/header.js"></script>
+<script src="../js/reveal.js"></script>
+<script src="../js/utils.js"></script>
+<script>
+  function goBackSafely() {
+  if (document.referrer && document.referrer !== window.location.href) {
+    window.history.back();
+  } else {
+    window.location.href = '../index.html'; // fallback if no history
+  }
+}
+</script>
+</body>
+</html>

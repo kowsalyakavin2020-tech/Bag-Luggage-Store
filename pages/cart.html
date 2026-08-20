@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Bag — Bag &amp; Luggage Store</title>
+<link rel="icon" type="image/webp" href="../images/icon-gold.webp">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="../css/variables.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/header.css">
+<link rel="stylesheet" href="../css/footer.css">
+<link rel="stylesheet" href="../css/toast.css">
+<link rel="stylesheet" href="../css/pages/cart.css">
+</head>
+<body>
+
+<header class="site-header header-scrolled">
+  <div class="header-inner">
+    <a href="../index.html" class="brand"><img src="../images/logo-gold.webp" alt="Bag & Luggage Store"></a>
+    <nav class="main-nav" aria-label="Primary">
+            <ul>
+        <li class="nav-item"><a href="../index.html" class="nav-link" data-page="index.html">Home</a></li>
+        <li class="nav-item dropdown">
+          <a href="shop.html" class="nav-link dropdown-toggle" data-page="shop.html">Shop <i class="fa-solid fa-chevron-down caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="shop.html">All Products</a>
+            <a href="shop.html?cat=backpacks">Backpacks</a>
+            <a href="shop.html?cat=luggage">Luggage &amp; Trolleys</a>
+            <a href="shop.html?cat=handbags">Handbags</a>
+            <a href="shop.html?cat=travel">Travel Duffles</a>
+          </div>
+        </li>
+        <li class="nav-item"><a href="about.html" class="nav-link" data-page="about.html">About</a></li>
+        <li class="nav-item"><a href="track-order.html" class="nav-link" data-page="track-order.html">Track Order</a></li>
+        <li class="nav-item"><a href="contact.html" class="nav-link" data-page="contact.html">Contact</a></li>
+      </ul>
+      <div class="mobile-cta"><a href="login.html" class="btn btn-primary">Login / Sign Up</a></div>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="search-trigger" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      
+      <a href="cart.html" class="icon-btn" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i><span class="cart-badge">0</span></a>
+      <a href="login.html" class="btn btn-primary header-cta btn-sm">Sign Up</a>
+      <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section cart-section">
+  <div class="container">
+    <div class="section-head" data-reveal="fade">
+      <p class="eyebrow">Step 1 of 3</p>
+      <h1 class="section-title">Your Bag</h1>
+    </div>
+
+    <div class="cart-layout" id="cart-populated" style="display:none;">
+      <div class="cart-items" id="cart-items" data-stagger="80"></div>
+
+      <aside class="cart-summary" data-reveal="right">
+        <h3>Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">$0.00</span></div>
+        <div class="summary-row"><span>Shipping</span><span>Free</span></div>
+        <div class="summary-row"><span>Estimated Tax</span><span id="sum-tax">$0.00</span></div>
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code">
+          <button type="button" class="btn btn-outline btn-sm" id="promoApplyBtn" style="color:var(--color-sand);border-color:rgba(239,233,220,0.3);">Apply</button>
+        </div>
+        <p class="field-error" id="promoError" style="display:none;"></p>
+        <div class="summary-row total"><span>Total</span><span id="sum-total">$0.00</span></div>
+        <a href="./404.html"><button class="btn btn-primary" >Checkout </button></a>
+        <div class="trust-badges">
+          <div><i class="fa-solid fa-lock"></i>Secure Checkout</div>
+          <div><i class="fa-solid fa-rotate-left"></i>30-Day Returns</div>
+          <div><i class="fa-solid fa-shield-halved"></i>Lifetime Warranty</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cart-empty" id="cart-empty" style="display:block;">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <h2>Your bag is empty</h2>
+      <p>Looks like you haven't added anything yet.</p>
+      <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html"><img src="../images/logo-gold.webp" alt="Bag and Luggage Store"></a>
+        <p>Premium bags and travel luggage, crafted for people who move often and never compromise.</p>
+        <div class="footer-social">
+          <a href="404.html" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="404.html" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="404.html" aria-label="Pinterest"><i class="fa-brands fa-pinterest-p"></i></a>
+          <a href="404.html" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="./shop.html">Shop</a></li>
+          <li><a href="./about.html">About</a></li>
+          <li><a href="./track-order.html">Track Order</a></li>
+          <li><a href="./contact.html">Contact</a></li>
+          
+        </ul>
+        
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="404.html">Backpacks</a></li>
+          <li><a href="404.html">Luggage</a></li>
+          <li><a href="404.html">Handbags</a></li>
+          <li><a href="404.html">Duffle Bags</a></li>
+        </ul>
+        
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <div class="footer-newsletter">
+          <form id="footerNewsletterForm" novalidate>
+            <input type="email" id="footerEmail" placeholder="Your email" autocomplete="email" required>
+            <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <p class="field-error" id="footerEmailError"></p>
+        </div>
+         <div class="footer-contact-info">
+  <p><i class="fa-solid fa-location-dot"></i> MMR Complex, Chinna Thirupathi, near Chinna Muniyappan Kovil, Salem, Tamil Nadu 636008</p>
+  <p><i class="fa-solid fa-envelope"></i> <a href="./404.html">info@stackly.com</a></p>
+  <p><i class="fa-solid fa-phone"></i> <a href="./404.html">+91 98765 43210</a></p>
+</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Bag and Luggage Store. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="404.html">Privacy Policy</a>
+        <a href="404.html">Terms of Service</a>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/cart-store.js"></script>
+<script src="../js/header.js"></script>
+<script src="../js/reveal.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/newsletter.js"></script>
+</body>
+</html>
