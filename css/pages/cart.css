@@ -62,4 +62,15 @@
   .cart-row img { grid-area: img; width: 64px; height: 64px; }
   .cart-row-info { grid-area: info; }
   .cart-row > .qty-stepper { grid-area: actions; }
+
+    .cart-summary {
+    padding: var(--space-md);
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .cart-row {
+    box-sizing: border-box;
+    width: 100%;
+  }
+  .promo-row { flex-wrap: wrap; }
 }
