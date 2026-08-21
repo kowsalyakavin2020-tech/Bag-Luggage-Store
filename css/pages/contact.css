@@ -233,3 +233,17 @@
     word-break: break-word;
   }
 }
+
+/* FAQ accordion (mini, reused on contact page) */
+.faq-list { max-width: 760px; margin-inline: auto; }
+.faq-item { border-bottom: 1px solid var(--color-border); }
+.faq-question {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  padding: 1.3rem 0.2rem; font-weight: 700; font-size: var(--fs-md); text-align: left;
+  background: none; border: none; cursor: pointer;
+}
+.faq-question i { transition: transform var(--dur-fast) var(--ease-out); color: var(--color-gold-dark); }
+.faq-item.open .faq-question i { transform: rotate(45deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height var(--dur-base) var(--ease-out); }
+.faq-answer p { padding-bottom: 1.3rem; color: var(--color-text-muted); font-size: var(--fs-sm); max-width: 62ch; }
+.faq-item.open .faq-answer { max-height: 200px; }

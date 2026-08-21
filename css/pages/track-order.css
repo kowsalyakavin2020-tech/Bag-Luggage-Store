@@ -156,3 +156,13 @@
     text-align: center !important;
   }
 }
+
+/* Newsletter form reuses .track-form but has no field-wrapper/error-msg,
+   so override the offset that pushes the button down */
+.news-section .track-form {
+  align-items: center;
+}
+.news-section .track-form button[type="submit"] {
+  margin-top: 0;
+  flex-basis: auto;
+}

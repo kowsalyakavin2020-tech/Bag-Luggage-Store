@@ -15,9 +15,7 @@
   overflow: hidden;
   cursor: pointer;
 }
-.social-item:nth-child(3n+1) { aspect-ratio: 3/4; }
-.social-item:nth-child(3n+2) { aspect-ratio: 1/1; }
-.social-item:nth-child(3n) { aspect-ratio: 4/5; }
+.social-item { aspect-ratio: 1/1; }
 
 .social-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s var(--ease-out); }
 .social-item:hover img { transform: scale(1.06); }
