@@ -25,7 +25,7 @@
 }
 
 .dash-logo { display: flex; align-items: center; gap: 10px; padding: 0.6rem 0.6rem var(--space-md); }
-.dash-logo img { height: 26px; }
+.dash-logo img { height: 35px; }
 
 .dash-nav { flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
 
