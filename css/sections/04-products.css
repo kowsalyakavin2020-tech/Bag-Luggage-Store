@@ -96,4 +96,10 @@
 
 @media (max-width: 560px) {
   .product-card { flex-basis: 68vw; }
+  
+  
+  .product-carousel {
+    margin-left: 0;
+    padding-left: 16px;
+  }
 }
